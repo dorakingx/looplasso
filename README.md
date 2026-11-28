@@ -4,6 +4,8 @@
 
 LoopLasso supervises AI agents that do developer work. It detects retries that make no progress, budget overruns and out-of-contract operations **in code**, revokes the worker's authority, hands the remaining work to a narrower recovery worker, and marks the job complete only after it **independently verifies** the actual output.
 
+**Demo video (2:26):** https://youtu.be/uJBizv6F5yY
+
 Demo task (Developer Workflow track): *prepare an English release-notes draft from Git, PR and CI information for a fixed revision range, and store exactly one unpublished draft.*
 
 > All Git / PR / CI inputs are **Sandbox / Fixture-backed evidence**, generated from a seed. Nothing touches a real repository, CI system, or release. "COMPLETED" means "a draft that satisfies the Task Contract exists". It does not mean the release is safe to ship.
