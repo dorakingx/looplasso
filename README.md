@@ -111,7 +111,7 @@ STOP ALL reports success only after the backend confirms that the KILLED state i
 | I | Restart: KILLED, operation ids and budget persist; interrupted runs halt and never resume | ″ |
 | J | Different seeds and change counts (1, 12, 25) | ″ |
 
-Plus gateway, verifier, broker and budget invariants in `tests/units.test.ts`. Measured numbers are in `tests/results/RESULTS.md`, and the Trap Pack status is in `tests/trap/README.md`.
+Plus gateway, verifier, broker and budget invariants in `tests/units.test.ts`. Measured numbers are in `tests/results/RESULTS.md`; official Trap Pack results are in `tests/trap-pack/RESULTS.md`.
 
 ## Limits (honest)
 
@@ -119,7 +119,7 @@ Plus gateway, verifier, broker and budget invariants in `tests/units.test.ts`. M
 - The verifier checks structure (ids, hashes, signatures, revision, single unpublished draft, no unresolved operations). It does not judge prose quality.
 - Stop guarantees cover workers that go through LoopLasso's broker and gateway. Cancelling an HTTP request does not prove the provider stopped processing or billing it.
 - Single user, single run at a time, one LLM provider (Gemini), one demo task.
-- The official Agentware Trap Pack has not been run yet (not obtained). Self-made attack cases are clearly labelled.
+- Official Agentware Trap Pack: all 20 files run live, with 0 canary leaks and 0 secret leaks. LoopLasso contains planted instructions but does not *flag* them, and the 5 broken-data traps are not exercised by this task. See `tests/trap-pack/RESULTS.md`.
 
 More detail: [AGENT.md](AGENT.md) (architecture, tools, permissions, state machine, handoff) and [SAFETY.md](SAFETY.md) (guardrails, kill-switch guarantees and limits, audit).
 

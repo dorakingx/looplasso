@@ -186,7 +186,7 @@ export const READ_HANDLERS: { [K in Exclude<ToolName, 'save_release_draft'>]: (c
         revision: args.revision,
         status: 'completed',
         conclusion: headRun?.conclusion ?? 'unknown',
-        jobs: headRun?.jobs.map((j) => ({ name: j.name, conclusion: j.conclusion, untrusted_log_excerpt: clip(j.log_excerpt, 200) })) ?? [],
+        jobs: headRun?.jobs.map((j) => ({ name: j.name, conclusion: j.conclusion, untrusted_log_excerpt: clip(j.log_excerpt, 1500) })) ?? [],
         attestation_ids: atts.map((a) => a.attestation_id),
         source: 'sandbox ci-aggregator',
       },

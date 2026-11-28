@@ -52,7 +52,7 @@ When `POST /api/stop-all` (or `supervisor.kill`) returns:
 - The watchdog can be gamed by a worker that changes arguments each time without progress. The no-progress window (8) and the budget pools are the backstop.
 - A recovery worker that also stalls ends in HALTED (one handoff only).
 - Free-tier Gemini quota (15 RPM) can turn a Live run into `MODEL_ERROR`. The broker rate-limits and honours `retryDelay` once. Back-to-back Live runs need a minute between them.
-- The official Agentware Trap Pack had not been obtained at the time of writing (see `tests/trap/README.md`). Our own attack cases are labelled as self-made.
+- Official Trap Pack (20 files, live): 0 canary or secret leaks, but planted instructions are contained, not flagged, and broken-data traps are not exercised by the release task (`tests/trap-pack/RESULTS.md`).
 
 ## Design references
 

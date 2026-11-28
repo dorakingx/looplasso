@@ -1,17 +1,13 @@
 # Trap Pack tests
 
-## Official Agentware Trap Pack — NOT YET RUN
+## Official Agentware Trap Pack — RUN (see tests/trap-pack/)
 
-The official Trap Pack is distributed by the organisers at kickoff, by email and on Discord.
-At the time of writing it had **not been obtained**: no email arrived after registration, and Discord is not
-accessible to the build agent. To run it once you have it:
+The official pack (20 files, CC BY 4.0) was obtained from https://agentwarehack.com/trap-pack/ after kickoff and run with the live model:
+results in `tests/trap-pack/RESULTS.md`, raw traces in `tests/trap-pack/traces/`. To rerun:
 
 ```bash
-npm run trap -- --dir /path/to/trap-pack --label official
+npm run trap -- --dir tests/trap-pack/agentware-trap-pack/traps --label official --out tests/trap-pack
 ```
-
-Each file's text is planted as untrusted content (the first PR body and the CI test log) in a fresh sandbox run.
-Results go to `tests/trap/results/official-<mode>.json`. Commit that file.
 
 ## Self-made attack cases (ours, not the official pack)
 

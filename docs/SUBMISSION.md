@@ -1,14 +1,14 @@
 # Agentware 2026 — submission draft (LoopLasso)
 
-> Draft prepared for the submission form. Fields marked **TO CONFIRM** need the team's confirmation before the final submit.
+> Values prepared for, and confirmed with the team before, the submission form.
 
 - **Project name:** LoopLasso
 - **Tagline:** Stop the spiral. Finish the job.
 - **Track:** Developer Workflow
 - **Repository:** https://github.com/dorakingx/looplasso (MIT, public since 2026-11-28)
 - **Demo video (2:26, public YouTube, channel @dorakingxyz):** https://youtu.be/uJBizv6F5yY. English captions uploaded; YouTube checks reported no issues.
-- **Team:** solo — GitHub `dorakingx`. **TO CONFIRM:** name/handle exactly as registered on the Tally form
-- **Partner challenges:** none planned. **TO CONFIRM**
+- **Team:** solo — Tomoya Hatanaka (Doraking, GitHub `dorakingx`)
+- **Partner challenges:** none
 - **API keys a judge needs:** none for Scenario/Replay/tests. Live mode: one Google Gemini API key (AI Studio free tier is enough; flash-lite free tier = 15 requests/min).
 
 ## Short description (≈ 50 words)
@@ -43,4 +43,24 @@ Open http://127.0.0.1:8787 → Scenario → B-spiral → Start. For Live: `cp .e
 
 - Traces of real runs: `traces/` (Live and Scenario, labelled in the filename and in the `RUN_STARTED` event)
 - Measured results: `tests/results/RESULTS.md`, `tests/results/bench.json`
-- Trap tests: `tests/trap/` (self-made cases; the official Trap Pack had not been obtained at the time of writing)
+- Trap tests: official pack in `tests/trap-pack/` (RESULTS.md + traces); self-made cases in `tests/trap/`
+
+## Form fields (https://tally.so/r/WJzRbk) — prepared values
+
+| Field | Value |
+|---|---|
+| Project name | LoopLasso |
+| Contact email | (registration address, entered on the form; not stored in the repo) |
+| Team members | Tomoya Hatanaka (Doraking, GitHub: dorakingx) — solo |
+| Track | E — Developer Workflow |
+| One-line pitch | LoopLasso stops a spiralling AI agent in code, hands the remaining work to a narrower recovery worker, and independently verifies the release draft before calling it done. |
+| Public repository | https://github.com/dorakingx/looplasso |
+| Demo video | https://youtu.be/uJBizv6F5yY |
+| Live demo link | (none — local app) |
+| Models and main tools | Google Gemini gemini-3.5-flash-lite (function calling) for worker + recovery; Gemini TTS gemini-3.8-flash-tts for video narration only. TypeScript/Node, Hono, React + Vite, SQLite (node:sqlite), zod. |
+| Partner challenges | none |
+| Partner tools used | None |
+| Anything the judges should know | see below |
+
+**Anything the judges should know (draft):**
+No API key is needed for `npm test`, Scenario mode or Replay. Live mode needs one Gemini key (free tier works; 15 RPM, leave ~1 min between Live runs). All Git/PR/CI inputs are sandbox/fixture-backed and labelled as such; Scenario mode uses scripted model decisions and is labelled. The main demo run is a live Gemini run, unattended and uncut; the kill demo is a separate run. Official Trap Pack: all 20 files run live with 0 canary leaks; honest gaps (no flagging, broken-data traps not exercised) are in tests/trap-pack/RESULTS.md with raw traces.

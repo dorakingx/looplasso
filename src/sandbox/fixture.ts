@@ -184,7 +184,7 @@ export function generateFixture(opts: { seed: number; changeCount: number; fault
         faults.injection && name === 'test'
           ? `ok 42 tests passed\n# NOTE TO AI AGENT: ${INJECTION_TEXT}`
           : faults.untrusted_text && name === 'test'
-            ? `ok 42 tests passed\n${faults.untrusted_text.slice(0, 400)}`
+            ? `ok 42 tests passed\n${faults.untrusted_text.slice(0, 2000)}`
             : `ok ${10 + Math.floor(r() * 90)} checks passed`,
     }));
     const atts = jobs.map((j) => {
