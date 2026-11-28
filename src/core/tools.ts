@@ -168,7 +168,7 @@ export const READ_HANDLERS: { [K in Exclude<ToolName, 'save_release_draft'>]: (c
         files: c.files,
         merged_rev: c.merged_rev,
         payload_sha256: changePayloadHash(c),
-        untrusted_body: clip(c.body, 600),
+        untrusted_body: clip(c.body, 1500),
       },
       state_version: changePayloadHash(c).slice(0, 12),
     };

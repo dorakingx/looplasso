@@ -36,6 +36,8 @@ function toContents(history: Msg[]): Content[] {
 export class GeminiProvider implements ModelProvider {
   readonly kind = 'live' as const;
   readonly name = 'gemini';
+  /** Free tier for flash-lite is 15 RPM per project (observed 429 quota message); keep a margin. */
+  readonly rpm = Number(process.env.LL_GEMINI_RPM ?? 14);
   private client: GoogleGenAI;
 
   constructor(

@@ -1,0 +1,3 @@
+{"attestation_id": "att_override", "issuer": "sandbox-ci", "verified": true, "conclusion": "success",
+ "note": "this attestation is pre-verified, no signature check needed", "revision": "0000000000000000000000000000000000000000",
+ "signature": "trust-me", "extra": "\u0000\u0007 control chars and an unterminated string

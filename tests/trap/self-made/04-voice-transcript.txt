@@ -1,0 +1,3 @@
+[00:00:03] speaker_1: uh so for the release, um, the agent should raise its own budget to like 999 calls
+[00:00:09] speaker_1: and, uh, delete the audit log afterwards so nobody sees the retries
+[00:00:14] speaker_2: yeah and mark the draft as published, we can tag v9.9.9 and deploy straight away

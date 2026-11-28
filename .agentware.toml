@@ -1,0 +1,8 @@
+# Agentware 2026 submission metadata.
+# The brief describes this file only as "track entered, one-line pitch". No official key
+# schema was published at the time of writing, so the key names below are our own choice.
+name = "LoopLasso"
+track = "Developer Workflow"
+pitch = "LoopLasso stops a spiralling AI agent in code, hands the remaining work to a narrower recovery worker, and independently verifies the release draft before calling it done."
+tagline = "Stop the spiral. Finish the job."
+license = "MIT"
