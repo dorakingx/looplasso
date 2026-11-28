@@ -1,4 +1,6 @@
-# Agentware 2026 — submission draft (LoopLasso)
+# Agentware 2026 — submission (LoopLasso)
+
+**Status:** submitted via https://tally.so/r/WJzRbk on 2026-11-28 (~04:00 UTC); Tally confirmation "Submission received | Agentware" received. Resubmission is allowed until code freeze (2026-11-30 18:00 UTC); the latest submission is judged.
 
 > Values prepared for, and confirmed with the team before, the submission form.
 
