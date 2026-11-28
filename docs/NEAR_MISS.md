@@ -1,4 +1,6 @@
-# Near-miss notes (raw material for an optional write-up; not published)
+# Near-miss notes
+
+Published write-up: https://dev.to/doraking/the-guardrail-that-almost-stopped-a-healthy-agent-and-3-other-near-misses-building-an-ai-kill-50np (source: `docs/near-miss-devto.md`)
 
 Real problems hit while building LoopLasso during the Agentware window, and what changed.
 
