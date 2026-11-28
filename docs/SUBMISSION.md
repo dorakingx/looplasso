@@ -6,7 +6,7 @@
 - **Tagline:** Stop the spiral. Finish the job.
 - **Track:** Developer Workflow
 - **Repository:** https://github.com/dorakingx/looplasso (MIT, public since 2026-11-28)
-- **Demo video (2:26, unlisted YouTube, channel @dorakingxyz):** https://youtu.be/uJBizv6F5yY. English captions uploaded; YouTube checks reported no issues.
+- **Demo video (2:26, public YouTube, channel @dorakingxyz):** https://youtu.be/uJBizv6F5yY. English captions uploaded; YouTube checks reported no issues.
 - **Team:** solo — GitHub `dorakingx`. **TO CONFIRM:** name/handle exactly as registered on the Tally form
 - **Partner challenges:** none planned. **TO CONFIRM**
 - **API keys a judge needs:** none for Scenario/Replay/tests. Live mode: one Google Gemini API key (AI Studio free tier is enough; flash-lite free tier = 15 requests/min).
