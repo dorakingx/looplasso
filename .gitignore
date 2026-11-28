@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+artifacts/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+media/raw/

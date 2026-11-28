@@ -1,0 +1,42 @@
+{
+  "name": "looplasso",
+  "version": "0.1.0",
+  "description": "LoopLasso — Stop the spiral. Finish the job. A deterministic supervisor that stops looping AI agents, hands off the remaining work, and independently verifies the result.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"tsx watch src/server/index.ts\" \"vite\"",
+    "build": "vite build",
+    "start": "vite build && tsx src/server/index.ts",
+    "server": "tsx src/server/index.ts",
+    "scenario": "tsx scripts/run.ts --mode scenario",
+    "live": "tsx scripts/run.ts --mode live",
+    "replay": "tsx scripts/replay.ts",
+    "check:live": "tsx scripts/check-live.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "3.2.0",
+    "@hono/node-server": "2.1.7",
+    "hono": "4.13.18",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "concurrently": "10.0.7",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  }
+}
