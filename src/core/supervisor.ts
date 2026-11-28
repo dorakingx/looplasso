@@ -141,6 +141,7 @@ export class Supervisor {
     );
     const p = this.drive(run_id)
       .catch((e) => {
+        if (!this.store.isOpen) return; // process shutting down / simulated crash
         this.store.appendEvent(run_id, 'SUPERVISOR_ERROR', 'supervisor', { error: clip(String((e as Error)?.stack ?? e), 800) });
         this.halt(run_id, 'SUPERVISOR_ERROR');
       })
@@ -161,6 +162,7 @@ export class Supervisor {
     this.deadlines.delete(run_id);
     this.drives.delete(run_id);
     this.rt.cancelEpochs(run_id, 'run finished');
+    if (!this.store.isOpen) return;
     const run = this.store.getRun(run_id)!;
     const b = this.store.budget(run_id);
     this.store.appendEvent(run_id, 'RUN_FINISHED', 'supervisor', {

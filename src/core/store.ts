@@ -170,8 +170,12 @@ export class Store extends EventEmitter {
     this.db.exec(SCHEMA);
   }
 
+  get isOpen(): boolean {
+    return this.db.isOpen;
+  }
+
   close(): void {
-    this.db.close();
+    if (this.db.isOpen) this.db.close();
   }
 
   /** Run fn inside BEGIN IMMEDIATE … COMMIT. fn must be synchronous (no awaits inside a transaction). */
