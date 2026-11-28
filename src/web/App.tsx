@@ -135,6 +135,10 @@ function describe(e: Ev, repeat?: number): { tone: Tone; title: string; detail?:
       return { tone: 'red', title: 'Late model response discarded', detail: x.reason };
     case 'MODEL_CALL_DENIED':
       return { tone: 'orange', title: `Model call denied · ${x.reason}` };
+    case 'MODEL_RATE_LIMIT_WAIT':
+      return { tone: 'dim', title: `Rate-limit wait ${(x.wait_ms / 1000).toFixed(1)} s`, detail: `client-side limiter for the provider quota (${x.rpm} RPM)` };
+    case 'MODEL_CALL_RETRY_WAIT':
+      return { tone: 'orange', title: `Retrying model call in ${(x.wait_ms / 1000).toFixed(1)} s`, detail: x.source };
     case 'MODEL_CALL_FAILED':
       return { tone: 'orange', title: `Model call failed (attempt ${x.attempt + 1})`, detail: x.error };
     case 'TOOL_RESULT':
@@ -348,7 +352,7 @@ export function App() {
     [form, refreshRuns],
   );
 
-  // Unattended demo trigger: /?autostart=live&fault=ci_stuck (starts once on load).
+  // Unattended demo trigger: /?autostart=live&fault=ci_stuck[&delay=ms] (starts once on load, no input needed).
   useEffect(() => {
     if (!session || autostarted.current) return;
     const q = new URLSearchParams(location.search);
@@ -357,7 +361,7 @@ export function App() {
     autostarted.current = true;
     const f = { ...form, mode: mode as 'live' | 'scenario', fault: q.get('fault') ?? form.fault, scenario: q.get('scenario') ?? form.scenario, seed: Number(q.get('seed') ?? form.seed), changes: Number(q.get('changes') ?? form.changes) };
     setForm(f);
-    setTimeout(() => startRun(f), 1200);
+    setTimeout(() => startRun(f), Math.min(30_000, Number(q.get('delay') ?? 1200)));
   }, [session, form, startRun]);
 
   const stopAll = async () => {

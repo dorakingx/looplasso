@@ -8,3 +8,8 @@ artifacts/
 *.log
 .DS_Store
 media/raw/
+media/raw/
+media/build/
+media/check/
+media/audio/*.wav
+media/out/*.mp4

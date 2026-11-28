@@ -1,0 +1,11 @@
+{
+  "segments": [
+    { "name": "title", "src": "media/raw/card-title", "narration": [{ "id": "s01", "at": 0.6 }], "pad_end": 0.7 },
+    { "name": "main", "src": "media/raw/main", "label": "LIVE run · gemini-3.5-flash-lite · unattended from Start to verified · real time, no cuts · sandbox CI fault injected",
+      "narration": [{ "id": "s02", "at": 0.4 }, { "id": "s03", "at": 8.6 }, { "id": "s04", "at": 15.0 }, { "id": "s05", "at": 20.6 }, { "id": "s06", "at": 33.2 }, { "id": "s07", "at": 53.3 }, { "id": "s08", "at": 61.9 }], "pad_end": 0.4 },
+    { "name": "kill", "src": "media/raw/kill", "label": "SEPARATE LIVE run · STOP ALL pressed during a delayed write (scripted click for recording) · real time",
+      "narration": [{ "id": "k1", "at": 0.3 }, { "id": "k2", "at": 7.2 }, { "id": "k3", "at": 12.4 }], "pad_end": 0.4 },
+    { "name": "results", "src": "media/raw/card-results", "narration": [{ "id": "r1", "at": 0.5 }], "pad_end": 0.8 },
+    { "name": "closing", "src": "media/raw/card-closing", "narration": [{ "id": "c1", "at": 0.5 }], "pad_end": 1.5 }
+  ]
+}

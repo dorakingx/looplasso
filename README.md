@@ -55,7 +55,7 @@ The default model is `gemini-3.5-flash-lite`; `LL_GEMINI_MODEL` overrides it. Th
 
 ### Cost
 
-Measured Live runs (see `tests/results/RESULTS.md`): about **26–29k input + about 1k output tokens per run** (10–11 model calls), which is **≈ $0.01 per run at the paid list price** ($0.30 / $2.50 per 1M tokens, pricing page checked 2026-11-28). On the free tier the billed cost is $0. The UI shows raw token usage next to the estimate. Calls whose usage was not reported are counted separately and never shown as zero.
+Measured Live runs (see `tests/results/RESULTS.md`): **≈ 19k–27k input + ≈ 0.8k–1k output tokens per run** (6–10 model calls; the stuck-CI run with handoff is the most expensive), which is **≈ $0.007–$0.011 per run at the paid list price** ($0.30 / $2.50 per 1M tokens, pricing page checked 2026-11-28). On the free tier the billed cost is $0. The UI shows raw token usage next to the estimate. Calls whose usage was not reported are counted separately and never shown as zero.
 
 ## Modes
 

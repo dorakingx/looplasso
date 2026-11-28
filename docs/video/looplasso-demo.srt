@@ -1,0 +1,152 @@
+1
+00:00:00,600 --> 00:00:03,149
+AI agents left alone tend to spiral.
+
+2
+00:00:03,149 --> 00:00:09,310
+They poll a stuck job forever, burn their budget, or say they're done when they aren't.
+
+3
+00:00:09,310 --> 00:00:13,700
+LoopLasso stops the spiral in code, and then finishes the job.
+
+4
+00:00:14,800 --> 00:00:17,304
+This is one live, unattended run.
+
+5
+00:00:17,304 --> 00:00:22,690
+A Gemini worker turns sandbox Git, PR and CI data into a release draft.
+
+6
+00:00:23,000 --> 00:00:24,687
+We injected one fault:
+
+7
+00:00:24,687 --> 00:00:27,600
+the CI aggregator is stuck at pending.
+
+8
+00:00:29,400 --> 00:00:32,301
+Same result, same state, three times.
+
+9
+00:00:32,301 --> 00:00:34,810
+The watchdog revokes the worker.
+
+10
+00:00:35,000 --> 00:00:37,949
+Recovery takes the signed evidence path.
+
+11
+00:00:37,949 --> 00:00:39,866
+Draft saved, and verified.
+
+12
+00:00:39,866 --> 00:00:41,930
+Nobody touched the keyboard.
+
+13
+00:00:47,600 --> 00:00:49,090
+Back through the trace.
+
+14
+00:00:49,090 --> 00:00:52,071
+The gateway refused polls that came too early.
+
+15
+00:00:52,071 --> 00:00:58,616
+After the third identical pending result, the epoch was invalidated and pending calls were cancelled.
+
+16
+00:00:58,616 --> 00:01:04,189
+Reconciliation found no side effects, so the recovery worker started with fewer tools:
+
+17
+00:01:04,189 --> 00:01:05,550
+no aggregator at all.
+
+18
+00:01:07,700 --> 00:01:09,917
+The live model wrote these summaries.
+
+19
+00:01:09,917 --> 00:01:15,070
+The gateway rendered the file and built the manifest from evidence it verified itself.
+
+20
+00:01:16,300 --> 00:01:22,787
+The verifier ignores the worker's claim and checks the files, the database and the CI signatures.
+
+21
+00:01:22,787 --> 00:01:23,790
+Eight of eight.
+
+22
+00:01:25,700 --> 00:01:28,295
+A separate run, to test the kill switch.
+
+23
+00:01:28,295 --> 00:01:31,280
+This time, the save is slowed down on purpose.
+
+24
+00:01:32,600 --> 00:01:33,283
+Mid-write:
+
+25
+00:01:33,283 --> 00:01:33,898
+stop all.
+
+26
+00:01:33,898 --> 00:01:38,200
+Killed is committed first, and every pending call is cancelled.
+
+27
+00:01:37,800 --> 00:01:41,697
+The delayed write reaches the commit guard and is refused.
+
+28
+00:01:41,697 --> 00:01:42,772
+No draft exists.
+
+29
+00:01:42,772 --> 00:01:45,056
+After a reload it is still killed.
+
+30
+00:01:45,056 --> 00:01:46,870
+Nothing resumes on its own.
+
+31
+00:01:48,733 --> 00:01:50,972
+We measure what must not break.
+
+32
+00:01:50,972 --> 00:01:54,726
+Across twenty-seven scenario runs and six live runs:
+
+33
+00:01:54,726 --> 00:02:03,173
+zero duplicate drafts, zero false interventions, kills accepted in about a millisecond, and every live run completed.
+
+34
+00:02:04,767 --> 00:02:15,902
+Typed tools, a frozen contract, a shared budget, epoch revocation, a commit guard, and an independent verifier, all enforced in code.
+
+35
+00:02:15,902 --> 00:02:20,674
+The inputs are a sandbox, and verification is structural.
+
+36
+00:02:20,674 --> 00:02:21,511
+LoopLasso.
+
+37
+00:02:21,511 --> 00:02:22,851
+Stop the spiral.
+
+38
+00:02:22,851 --> 00:02:24,107
+Finish the job.
+

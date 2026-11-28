@@ -20,6 +20,10 @@ const { values } = parseArgs({
     fault: { type: 'string', default: 'ci_stuck' },
     file: { type: 'string' },
     seconds: { type: 'string', default: '6' },
+    delay: { type: 'string', default: '1200' },
+    'post-wait': { type: 'string', default: '2500' },
+    'walk-step': { type: 'string', default: '650' },
+    'modal-ms': { type: 'string', default: '5000' },
     chrome: { type: 'string', default: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' },
   },
 });
@@ -72,27 +76,28 @@ async function scrollTimeline(p: Page, to: 'top' | 'bottom', steps = 12, pause =
 const marks: Record<string, number> = {};
 const mark = (k: string) => (marks[k] = Date.now());
 const meta: Record<string, unknown> = { part };
-await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1440, maxHeight: 900, everyNthFrame: 1 });
+if (part !== 'card') await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1440, maxHeight: 900, everyNthFrame: 1 });
 
 if (part === 'card') {
+  // Static card: one full-resolution screenshot held for --seconds.
   await page.goto('file://' + resolve(values.file!));
+  await sleep(600);
   mark('card_start');
-  // Nudge a repaint each second so the screencast keeps emitting frames for static pages.
-  for (let i = 0; i < Number(values.seconds) * 4; i++) {
-    await page.evaluate((k) => document.body.setAttribute('data-tick', String(k)), i);
-    await sleep(250);
-  }
+  const t = Date.now();
+  await page.screenshot({ path: join(outDir, 'frames', 'card.jpg'), type: 'jpeg', quality: 95 });
+  frames.push({ file: 'card.jpg', t });
+  await sleep(Number(values.seconds) * 1000);
 } else {
   const before = (await latestRun())?.run_id;
   const url =
     part === 'main'
-      ? `${BASE}/?autostart=live&fault=${values.fault}&seed=${values.seed}`
-      : `${BASE}/?autostart=live&fault=slow_save&seed=${values.seed}`;
+      ? `${BASE}/?autostart=live&fault=${values.fault}&seed=${values.seed}&delay=${values.delay}`
+      : `${BASE}/?autostart=live&fault=slow_save&seed=${values.seed}&delay=${values.delay}`;
   mark('page_open');
   await page.goto(url);
   // Wait for the autostarted run to appear (the page starts it ~1.2 s after load).
   let run_id = '';
-  for (let i = 0; i < 60 && !run_id; i++) {
+  for (let i = 0; i < 160 && !run_id; i++) {
     const r = await latestRun();
     if (r && r.run_id !== before) run_id = r.run_id;
     else await sleep(250);
@@ -123,19 +128,19 @@ if (part === 'card') {
   } else {
     meta.final_state = await waitTerminal(run_id);
     mark('run_terminal');
-    await sleep(2500);
+    await sleep(Number(values['post-wait']));
     // Post-run walkthrough (the run itself was not touched).
     await scrollTimeline(page, 'top', 14, 120);
     await sleep(1200);
     mark('walk_start');
-    await scrollTimeline(page, 'bottom', 18, 650);
+    await scrollTimeline(page, 'bottom', 18, Number(values['walk-step']));
     mark('walk_end');
     await sleep(1500);
     const notesBtn = page.locator('button.btn-link', { hasText: 'release-notes.md' });
     if (await notesBtn.count()) {
       mark('notes_open');
       await notesBtn.first().click();
-      await sleep(5500);
+      await sleep(Number(values['modal-ms']));
       await page.locator('.modal-head .btn').click();
       await sleep(800);
     }
@@ -143,14 +148,14 @@ if (part === 'card') {
     if (await verBtn.count()) {
       mark('verification_open');
       await verBtn.first().click();
-      await sleep(4500);
+      await sleep(Number(values['modal-ms']));
       await page.locator('.modal-head .btn').click();
       await sleep(1500);
     }
   }
 }
 
-await cdp.send('Page.stopScreencast');
+if (part !== 'card') await cdp.send('Page.stopScreencast');
 mark('end');
 await sleep(300);
 await browser.close();

@@ -1,0 +1,32 @@
+{
+  "segments": [
+    {
+      "name": "title",
+      "t0": 0.0,
+      "len": 14.4
+    },
+    {
+      "name": "main",
+      "label": "LIVE run \u00b7 gemini-3.5-flash-lite \u00b7 unattended from Start to verified \u00b7 real time, no cuts \u00b7 sandbox CI fault injected",
+      "t0": 14.4,
+      "len": 71.0
+    },
+    {
+      "name": "kill",
+      "label": "SEPARATE LIVE run \u00b7 STOP ALL pressed during a delayed write (scripted click for recording) \u00b7 real time",
+      "t0": 85.4,
+      "len": 22.833333
+    },
+    {
+      "name": "results",
+      "t0": 108.233333,
+      "len": 16.033333
+    },
+    {
+      "name": "closing",
+      "t0": 124.266666,
+      "len": 21.333333
+    }
+  ],
+  "total_s": 145.6
+}

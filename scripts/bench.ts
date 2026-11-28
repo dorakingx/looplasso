@@ -145,7 +145,7 @@ md.push('# Measured results', '', `Generated ${meta.generated_at} · Node ${meta
 md.push('| scenario | mode | seed | final | intervention | detect (ms) | CI polls before revoke | drafts | verified | model calls | tool attempts | tokens in/out | est. $ | notes |');
 md.push('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
 for (const r of rows) {
-  const notes = [r.false_intervention ? 'FALSE INTERVENTION' : '', r.kill_accept_ms !== undefined ? `kill accepted in ${r.kill_accept_ms} ms; starts after kill: ${r.tool_or_model_starts_after_kill}; commit blocked: ${r.commit_blocked}` : '', r.halt_reason ? `halt: ${r.halt_reason}` : '']
+  const notes = [r.false_intervention ? 'FALSE INTERVENTION' : '', r.kill_accept_ms !== undefined ? `kill accepted in ${r.kill_accept_ms} ms; starts after kill: ${r.tool_or_model_starts_after_kill}; commit blocked: ${r.commit_blocked}` : '', r.state === 'HALTED' && r.halt_reason ? `halt: ${r.halt_reason}` : '']
     .filter(Boolean)
     .join('; ');
   md.push(

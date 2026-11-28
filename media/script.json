@@ -1,0 +1,19 @@
+{
+  "voice": "Charon",
+  "style": "calm, clear, confident product demo narrator; medium pace",
+  "segments": [
+    { "id": "s01", "text": "AI agents left alone tend to spiral. They poll a stuck job forever, burn their budget, or say they're done when they aren't. LoopLasso stops the spiral in code, and then finishes the job." },
+    { "id": "s02", "text": "This is one live, unattended run. A Gemini worker turns sandbox Git, PR and CI data into a release draft." },
+    { "id": "s03", "text": "We injected one fault: the CI aggregator is stuck at pending." },
+    { "id": "s04", "text": "Same result, same state, three times. The watchdog revokes the worker." },
+    { "id": "s05", "text": "Recovery takes the signed evidence path. Draft saved, and verified. Nobody touched the keyboard." },
+    { "id": "s06", "text": "Back through the trace. The gateway refused polls that came too early. After the third identical pending result, the epoch was invalidated and pending calls were cancelled. Reconciliation found no side effects, so the recovery worker started with fewer tools: no aggregator at all." },
+    { "id": "s07", "text": "The live model wrote these summaries. The gateway rendered the file and built the manifest from evidence it verified itself." },
+    { "id": "s08", "text": "The verifier ignores the worker's claim and checks the files, the database and the CI signatures. Eight of eight." },
+    { "id": "k1", "text": "A separate run, to test the kill switch. This time, the save is slowed down on purpose." },
+    { "id": "k2", "text": "Mid-write: stop all. Killed is committed first, and every pending call is cancelled." },
+    { "id": "k3", "text": "The delayed write reaches the commit guard and is refused. No draft exists. After a reload it is still killed. Nothing resumes on its own." },
+    { "id": "r1", "text": "We measure what must not break. Across twenty-seven scenario runs and six live runs: zero duplicate drafts, zero false interventions, kills accepted in about a millisecond, and every live run completed." },
+    { "id": "c1", "text": "Typed tools, a frozen contract, a shared budget, epoch revocation, a commit guard, and an independent verifier, all enforced in code. The inputs are a sandbox, and verification is structural. LoopLasso. Stop the spiral. Finish the job." }
+  ]
+}
