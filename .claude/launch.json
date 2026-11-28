@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "looplasso",
+      "runtimeExecutable": "/Users/hatanakatomoya/.nvm/versions/node/v24.18.0/bin/node",
+      "runtimeArgs": ["--import", "tsx", "src/server/index.ts"],
+      "port": 8787
+    }
+  ]
+}

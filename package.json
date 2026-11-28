@@ -1,7 +1,7 @@
 {
   "name": "looplasso",
   "version": "0.1.0",
-  "description": "LoopLasso — Stop the spiral. Finish the job. A deterministic supervisor that stops looping AI agents, hands off the remaining work, and independently verifies the result.",
+  "description": "LoopLasso \u2014 Stop the spiral. Finish the job. A deterministic supervisor that stops looping AI agents, hands off the remaining work, and independently verifies the result.",
   "license": "MIT",
   "type": "module",
   "private": true,
@@ -18,7 +18,7 @@
     "replay": "tsx scripts/replay.ts",
     "check:live": "tsx scripts/check-live.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/web"
   },
   "dependencies": {
     "@google/genai": "3.2.0",
