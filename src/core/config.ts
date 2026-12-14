@@ -5,8 +5,9 @@
 export const LIMITS = {
   /**
    * Total model calls for the whole run (worker + supervisor + recovery).
-   * Started at 12; measured healthy run = 7 calls and slow-but-progressing CI = 9-10,
-   * which left no headroom inside the worker pool (12 - reserve), so raised to 16.
+   * Started at 12 with a recovery reserve of 4 (worker pool 8). Measured: healthy runs 6 calls,
+   * slow-but-progressing CI 9 calls (tests/results/bench.json), which exceeds the worker pool,
+   * so raised to 16 with a reserve of 5.
    */
   modelCalls: 16,
   /** Total gateway tool attempts (accepted + rejected) for the whole run. */

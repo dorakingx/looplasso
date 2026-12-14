@@ -6,6 +6,7 @@
 
 - **Project name:** LoopLasso
 - **Tagline:** Stop the spiral. Finish the job.
+- **Event / organiser:** Agentware 2026, run by Hackathon Raptors (https://raptors.dev), per https://agentwarehack.com/brief/
 - **Track:** Developer Workflow
 - **Repository:** https://github.com/dorakingx/looplasso (MIT, public since 2026-11-28)
 - **Demo video (2:26, public YouTube, channel @dorakingxyz):** https://youtu.be/uJBizv6F5yY. English captions uploaded; YouTube checks reported no issues.

@@ -5,7 +5,7 @@ Published write-up: https://dev.to/doraking/the-guardrail-that-almost-stopped-a-
 Real problems hit while building LoopLasso during the Agentware window, and what changed.
 
 ## 1. The budget cap we picked first would have stopped healthy work
-- **What happened:** model calls started at 12 with a recovery reserve of 4, which left the worker 8 calls. Measured runs: healthy = 6–7 calls, slow-but-progressing CI (4 polls) = 9 calls. The "legitimate waiting" case (test C) would have been revoked for budget, a false intervention caused by our own guardrail.
+- **What happened:** model calls started at 12 with a recovery reserve of 4, which left the worker 8 calls. Measured runs: healthy = 6 calls, slow-but-progressing CI (4 polls) = 9 calls. The "legitimate waiting" case (test C) would have been revoked for budget, a false intervention caused by our own guardrail.
 - **Fix:** total raised to 16 with a reserve of 5. The scripted worker batches `get_ci_evidence` and `find_release_draft` in one turn. Test C asserts no intervention.
 - **Lesson:** set guardrail numbers from measured runs, not intuition. Record the measurement next to the constant (`src/core/config.ts`).
 

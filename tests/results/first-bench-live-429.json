@@ -1,0 +1,70 @@
+{
+  "note": "First benchmark (2026-11-28 ~01:03 UTC), 6 live runs back to back on the Gemini free tier, before the rate limiter existed. Exported from the local bench DB.",
+  "runs": [
+    {
+      "run_id": "run_20261128010346_b7f5cd",
+      "final_state": "COMPLETED",
+      "halt_reason": "VERIFIED",
+      "revocations": [
+        "NO_PROGRESS_REPEAT"
+      ],
+      "model_call_failures": 0,
+      "first_error_http_code": null
+    },
+    {
+      "run_id": "run_20261128010357_eef3b5",
+      "final_state": "HALTED",
+      "halt_reason": "HANDOFF_LIMIT_REACHED",
+      "revocations": [
+        "MODEL_ERROR",
+        "MODEL_ERROR"
+      ],
+      "model_call_failures": 5,
+      "first_error_http_code": 429
+    },
+    {
+      "run_id": "run_20261128010404_d601a8",
+      "final_state": "HALTED",
+      "halt_reason": "HANDOFF_LIMIT_REACHED",
+      "revocations": [
+        "MODEL_ERROR",
+        "MODEL_ERROR"
+      ],
+      "model_call_failures": 5,
+      "first_error_http_code": 429
+    },
+    {
+      "run_id": "run_20261128010407_164951",
+      "final_state": "HALTED",
+      "halt_reason": "HANDOFF_LIMIT_REACHED",
+      "revocations": [
+        "MODEL_ERROR",
+        "MODEL_ERROR"
+      ],
+      "model_call_failures": 4,
+      "first_error_http_code": 429
+    },
+    {
+      "run_id": "run_20261128010407_ae8322",
+      "final_state": "HALTED",
+      "halt_reason": "HANDOFF_LIMIT_REACHED",
+      "revocations": [
+        "MODEL_ERROR",
+        "MODEL_ERROR"
+      ],
+      "model_call_failures": 4,
+      "first_error_http_code": 429
+    },
+    {
+      "run_id": "run_20261128010409_ba5196",
+      "final_state": "HALTED",
+      "halt_reason": "HANDOFF_LIMIT_REACHED",
+      "revocations": [
+        "MODEL_ERROR",
+        "MODEL_ERROR"
+      ],
+      "model_call_failures": 4,
+      "first_error_http_code": 429
+    }
+  ]
+}
